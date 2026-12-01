@@ -1,20 +1,37 @@
-class Jogo { // Abstrata pelo tipo (Terror, FPS)
-    // int horas_de_jogo_;
-    // double tamanho_;
-    // int num_conquistas_;
-    // std::string nome_;
-    // std::vector<Jogador*> usuarios_;
+#ifndef JOGO_HPP
+#define JOGO_HPP
+
+#include <string>
+#include <vector>
+#include <memory>
+#include <iostream>
+#include "Biblioteca_Jogos/Jogador.hpp"
+
+class Jogo {
+    int horas_de_jogo_;
+    double tamanho_;
+    int num_conquistas_;
+    std::string nome_;
+    std::vector<std::unique_ptr<Jogador>> usuarios_;
+
 public:
-    // Jogo(int horas, double tam, int num_c, const std::string& nome) : horas_de_jogo_(horas),
-    //  tamanho_(tam), num_conquistas_(num_c), nome_(nome) {}
+    Jogo(int horas, double tam, int num_c, const std::string& nome);
 
-    // virtual const std::string& tipoJogo() const = 0;
+    [[nodiscard]] virtual const std::string& tipoJogo() const = 0;
 
-    // virtual int idade_minima() const = 0;
+    [[nodiscard]] virtual int idade_minima() const = 0;
 
-    // void ficha() const {
-    //     // chama as virtuais puras
-    // }
-    
-    // virtual ~Jogo() = default;
+    [[nodiscard]] const std::string& nome() const;
+
+    [[nodiscard]] const double tamanho() const;
+
+    [[nodiscard]] const int num_conquistas() const;
+
+    void ficha() const;
+
+    friend std::ostream& operator<<(std::ostream& os, const Jogo& other);
+
+    virtual ~Jogo() = default;
 };
+
+#endif
