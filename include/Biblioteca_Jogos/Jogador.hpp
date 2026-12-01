@@ -22,6 +22,8 @@ public:
 
     void ficha() const;
 
+    void adicionar_jogo(std::unique_ptr<Jogo> jogo);
+
     friend std::ostream& operator<<(std::ostream& os, const Jogador& other);
 
     ~Jogador();

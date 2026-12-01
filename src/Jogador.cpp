@@ -37,6 +37,10 @@ public:
             listarJogos();
         }
 
+        void Jogador::adicionar_jogo(std::unique_ptr<Jogo> jogo) {
+            biblio_.add_jogo(std::move(jogo));
+        }
+
         friend std::ostream& operator<<(std::ostream& os, const Jogador& other) {
             other.ficha();
 

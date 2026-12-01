@@ -20,6 +20,8 @@ public:
 
     [[nodiscard]] const std::string& plataforma() const;
 
+    void Biblioteca::add_jogo(std::unique_ptr<Jogo> jogo);
+
     void jogos() const;
 };
 

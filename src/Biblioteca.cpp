@@ -22,6 +22,10 @@ public:
         return plataforma_;
     }
 
+    void Biblioteca::add_jogo(std::unique_ptr<Jogo> jogo) {
+        (*this).push_back(std::move(jogo));
+    }
+
     void Biblioteca::jogos() const {
         size_t tam = num_jogos();
         for (size_t i = 0; i < tam; i++) {
