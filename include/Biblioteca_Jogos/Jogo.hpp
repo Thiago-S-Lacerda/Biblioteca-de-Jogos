@@ -7,6 +7,8 @@
 #include <iostream>
 #include "Biblioteca_Jogos/Jogador.hpp"
 
+class Jogador;
+
 class Jogo {
     int horas_de_jogo_;
     double tamanho_;
@@ -23,9 +25,9 @@ public:
 
     [[nodiscard]] const std::string& nome() const;
 
-    [[nodiscard]] const double tamanho() const;
+    [[nodiscard]] double tamanho() const;
 
-    [[nodiscard]] const int num_conquistas() const;
+    [[nodiscard]] int num_conquistas() const;
 
     void ficha() const;
 

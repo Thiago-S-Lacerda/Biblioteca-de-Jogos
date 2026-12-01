@@ -4,13 +4,12 @@
 #include <string>
 #include <vector>
 #include <memory>
-#include "Biblioteca_Jogos/Jogo.hpp"
 
-class Biblioteca { 
+class Jogo;
+
+class Biblioteca : private std::vector<std::unique_ptr<Jogo>> {
     int id_;
-    std::vector<std::unique_ptr<Jogo>> listaJogos_;
     std::string plataforma_;
-
 public:
     Biblioteca(int id, const std::string& plataforma);
 
@@ -20,7 +19,7 @@ public:
 
     [[nodiscard]] const std::string& plataforma() const;
 
-    void Biblioteca::add_jogo(std::unique_ptr<Jogo> jogo);
+    void add_jogo(std::unique_ptr<Jogo> jogo);
 
     void jogos() const;
 };

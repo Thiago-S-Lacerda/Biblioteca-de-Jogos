@@ -6,7 +6,7 @@
 #include "Biblioteca_Jogos/Executavel.hpp"
 #include "Biblioteca_Jogos/Dispositivo.hpp"
 
-class Rogue_Like : public Jogo, public Executavel {
+class Rogue_Like final : public Jogo, public Executavel {
     int idade_minima_;
     std::string dificuldade_;
     std::string tipo_;

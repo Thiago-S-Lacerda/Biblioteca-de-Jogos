@@ -3,6 +3,7 @@
 
 #include <string>
 #include "Biblioteca_Jogos/Pessoa.hpp"
+#include "Biblioteca_Jogos/Jogo.hpp"
 #include "Biblioteca_Jogos/Biblioteca.hpp"
 
 class Jogador : public Pessoa {

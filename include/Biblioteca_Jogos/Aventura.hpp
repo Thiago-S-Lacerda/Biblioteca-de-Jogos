@@ -6,7 +6,7 @@
 #include "Biblioteca_Jogos/Executavel.hpp"
 #include "Biblioteca_Jogos/Dispositivo.hpp" // Certifique-se de incluir o cabeçalho de Dispositivo
 
-class Aventura : public Jogo, public Executavel {
+class Aventura final : public Jogo, public Executavel {
     int idade_minima_;
     bool eh_mundo_aberto_;
     std::string tipo_;

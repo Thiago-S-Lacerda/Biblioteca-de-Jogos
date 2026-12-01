@@ -6,7 +6,7 @@
 #include "Biblioteca_Jogos/Executavel.hpp"
 #include "Biblioteca_Jogos/Dispositivo.hpp"
 
-class FPS : public Jogo, public Executavel {
+class FPS final : public Jogo, public Executavel {
     int idade_minima_;
     bool eh_online_;
     std::string tipo_;
