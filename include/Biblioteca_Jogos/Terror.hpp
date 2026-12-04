@@ -5,8 +5,9 @@
 #include "Biblioteca_Jogos/Jogo.hpp"
 #include "Biblioteca_Jogos/Executavel.hpp"
 #include "Biblioteca_Jogos/Dispositivo.hpp"
+#include "Biblioteca_Jogos/Contador_de_instancias.hpp"
 
-class Terror final : public Jogo, public Executavel {
+class Terror final : public Jogo, public Executavel, public Contador_de_instancias<Terror> {
     int idade_minima_;
     std::string tipo_;
     std::string estilo_;

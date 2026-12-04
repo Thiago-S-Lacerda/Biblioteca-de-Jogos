@@ -6,6 +6,7 @@
 #include <memory>
 #include <iostream>
 #include "Biblioteca_Jogos/Jogador.hpp"
+#include "Biblioteca_Jogos/Repositorio.hpp"
 
 class Jogador;
 
@@ -14,8 +15,7 @@ class Jogo {
     double tamanho_;
     int num_conquistas_;
     std::string nome_;
-    std::vector<std::unique_ptr<Jogador>> usuarios_;
-
+    std::unique_ptr<Repositorio<Jogador>> usuarios_;
 public:
     Jogo(int horas, double tam, int num_c, const std::string& nome);
 

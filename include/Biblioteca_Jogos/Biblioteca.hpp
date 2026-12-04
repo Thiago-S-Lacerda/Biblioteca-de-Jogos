@@ -13,6 +13,9 @@ class Biblioteca : private std::vector<std::unique_ptr<Jogo>> {
 public:
     Biblioteca(int id, const std::string& plataforma);
 
+    Biblioteca(const Biblioteca&) = delete;
+    Biblioteca& operator=(const Biblioteca&) = delete;
+
     [[nodiscard]] int id() const;
 
     [[nodiscard]] size_t num_jogos() const;

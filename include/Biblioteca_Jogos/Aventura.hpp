@@ -4,9 +4,10 @@
 #include <string>
 #include "Biblioteca_Jogos/Jogo.hpp"
 #include "Biblioteca_Jogos/Executavel.hpp"
-#include "Biblioteca_Jogos/Dispositivo.hpp" // Certifique-se de incluir o cabeçalho de Dispositivo
+#include "Biblioteca_Jogos/Dispositivo.hpp"
+#include "Biblioteca_Jogos/Contador_de_instancias.hpp"
 
-class Aventura final : public Jogo, public Executavel {
+class Aventura final : public Jogo, public Executavel, public Contador_de_instancias<Aventura> {
     int idade_minima_;
     bool eh_mundo_aberto_;
     std::string tipo_;

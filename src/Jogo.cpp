@@ -5,7 +5,7 @@
 #include "Biblioteca_Jogos/Jogo.hpp"
 
 Jogo::Jogo(int horas, double tam, int num_c, const std::string& nome) : horas_de_jogo_(horas),
-    tamanho_(tam), num_conquistas_(num_c), nome_(nome) {}
+    tamanho_(tam), num_conquistas_(num_c), nome_(nome), usuarios_(std::make_unique<Repositorio<Jogador>>()) {}
 
 
 [[nodiscard]] const std::string& Jogo::nome() const {
@@ -28,13 +28,13 @@ void Jogo::ficha() const {
     std::cout << "Tamanho do Jogo (GB): " << tamanho_ << std::endl;
     std::cout << "Numero de Conquistas: " << num_conquistas_ << std::endl;
     std::cout << "Horas de Jogo: " << horas_de_jogo_ << std::endl;
-    std::cout << "Quantidade de Usuarios: " << usuarios_.size() << std::endl;
+    std::cout << "Quantidade de Usuarios: " << usuarios_->tamanho() << std::endl;
 
     std::cout << std::endl;
     std::cout << "Lista de todos os usuários:" << "\n" << std::endl;
-    size_t tam = usuarios_.size();
+    size_t tam = usuarios_->tamanho();
     for (size_t i = 0; i < tam; i++) {
-        std::cout << *usuarios_[i] << std::endl;
+        std::cout << (*usuarios_)[i] << std::endl;
     }
 }
 

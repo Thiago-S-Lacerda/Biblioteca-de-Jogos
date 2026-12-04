@@ -5,8 +5,9 @@
 #include "Biblioteca_Jogos/Jogo.hpp"
 #include "Biblioteca_Jogos/Executavel.hpp"
 #include "Biblioteca_Jogos/Dispositivo.hpp"
+#include "Biblioteca_Jogos/Contador_de_instancias.hpp"
 
-class FPS final : public Jogo, public Executavel {
+class FPS final : public Jogo, public Executavel, Contador_de_instancias<FPS> {
     int idade_minima_;
     bool eh_online_;
     std::string tipo_;

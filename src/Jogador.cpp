@@ -5,22 +5,8 @@
 #include "Biblioteca_Jogos/Jogador.hpp"
 #include "Biblioteca_Jogos/Jogo.hpp"
 
-int Jogador::vivos_ = 0;
-int Jogador::criados_ = 0;
-
 Jogador::Jogador(int idade, float altura, const std::string& nome, int id, const std::string& plataforma, const std::string& jogo_fav) :
-    Pessoa(idade, altura, nome), biblio_(id, plataforma), jogo_fav_(jogo_fav) {
-        vivos_++;
-        criados_++;
-    }
-
-    [[nodiscard]] int Jogador::vivos() {
-        return vivos_;
-    }
-
-    [[nodiscard]] int Jogador::criados() {
-        return criados_;
-    }
+    Pessoa(idade, altura, nome), biblio_(id, plataforma), jogo_fav_(jogo_fav) {}
 
     void Jogador::listarJogos() const {
         biblio_.jogos();
@@ -42,6 +28,4 @@ Jogador::Jogador(int idade, float altura, const std::string& nome, int id, const
         return os;
     }
 
-    Jogador::~Jogador() {
-        vivos_--;
-    }
+    Jogador::~Jogador() {}
